@@ -17,6 +17,8 @@
  */
 package tigase.component.adhoc;
 
+import tigase.annotations.TigaseDeprecated;
+import tigase.server.CmdAcl;
 import tigase.xmpp.jid.JID;
 
 import java.util.Optional;
@@ -41,4 +43,15 @@ public interface AdHocCommand {
 
 	boolean isAllowedFor(JID jid);
 
+	default boolean isAllowedFor(JID from, JID to) {
+		return isAllowedFor(from);
+	}
+
+	default boolean isForSelf() {
+		return false;
+	}
+
+	default CmdAcl getDefaultACL() {
+		return null;
+	}
 }
