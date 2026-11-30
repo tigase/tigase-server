@@ -31,7 +31,10 @@ import tigase.server.Command;
 import tigase.server.Packet;
 import tigase.xml.Element;
 import tigase.xmpp.Authorization;
+import tigase.xmpp.PacketErrorTypeException;
 import tigase.xmpp.jid.JID;
+
+import java.util.logging.Level;
 
 @Bean(name = AdHocCommandModule.ID, parent = MonitorComponent.class, active = true)
 public class AdHocCommandMonitorModule
@@ -91,6 +94,15 @@ public class AdHocCommandMonitorModule
 		final String sessionId = command.getAttributeStaticStr("sessionid");
 
 		AdHocCommand adHocCommand = getCommand(taskInstance, node);
+
+		try {
+			Packet errorResponse = new ComponentException(Authorization.NOT_ALLOWED, "You are not allowed to execute this command!").makeElement(packet, true);
+			writer.write(errorResponse);
+		} catch (PacketErrorTypeException e1) {
+			if (log.isLoggable(Level.WARNING)) {
+				log.log(Level.WARNING, "Problem during generate error response", e1);
+			}
+		}
 
 		try {
 			customCommandsManager.process(packet, command, node, action, sessionId, adHocCommand, writer::write);
