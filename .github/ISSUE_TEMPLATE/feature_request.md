@@ -2,11 +2,14 @@
 name: Feature request
 about: Suggest an idea for this project
 title: ''
-labels: 'enhancement'
+labels: enhancement
 assignees: ''
+type: Feature
 
 ---
 
-> # NOTE: Tigase has new home at [tigase.dev](https://tigase.dev/) - please submit all issues/pull-requests there in the relevant sub-project!
+### Information:
 
-For main Tigase Server please submit it here: https://tigase.dev/tigase/_server/server-core/~issues/
+* **Tigase Version**:
+* **Java Version**:
+* **Deployment type**: (docker, directly, etc)
