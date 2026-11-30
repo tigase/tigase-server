@@ -304,7 +304,7 @@ public class SaslExternal
 								 CertificateUtil.getCertAltCName(peerCertificate)});
 		}
 
-		if (certCheckResult != CertCheckResult.trusted && certCheckResult != CertCheckResult.self_signed) {
+		if (certCheckResult != CertCheckResult.trusted) {
 			if (log.isLoggable(Level.FINE)) {
 				log.log(Level.FINE, "Certificate is not trusted [{0}]", new Object[]{serv});
 			}
@@ -328,12 +328,15 @@ public class SaslExternal
 		try {
 			nameValid = CertificateUtil.verifyCertificateForDomain(peerCertificate, cid.getRemoteHost());
 		} catch (CertificateParsingException e) {
+			if (log.isLoggable(Level.FINE)) {
+				log.log(Level.FINE, "Remote certificate validation failed", e);
+			}
 			nameValid = false;
 		}
 
 		if (!nameValid) {
 			if (log.isLoggable(Level.FINE)) {
-				log.log(Level.FINE, "Certificate name doesn't match to '{1}' [{0}]",
+				log.log(Level.FINE, "Certificate name doesn''t match to '{1}' [{0}]",
 						new Object[]{serv, cid.getRemoteHost()});
 			}
 			results.add(failurePacket("Certificate name doesn't match to domain name"));
