@@ -17,6 +17,7 @@
  */
 package tigase.monitor.modules;
 
+import tigase.annotations.TigaseDeprecated;
 import tigase.component.adhoc.AdHocCommand;
 import tigase.component.adhoc.AdHocCommandException;
 import tigase.component.adhoc.AdHocResponse;
@@ -37,7 +38,9 @@ import java.util.Collection;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-@Bean(name = "x-delete-task", parent = MonitorComponent.class, active = true)
+@Deprecated
+@TigaseDeprecated(since = "8.5.0", removeIn = "9.0.0", note = "Support for groovy scripts is deprecated")
+@Bean(name = "x-delete-task", parent = MonitorComponent.class, active = false)
 public class DeleteScriptTaskCommand
 		implements AdHocCommand {
 
