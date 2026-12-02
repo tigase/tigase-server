@@ -239,7 +239,7 @@ public class Dialback
 	protected boolean wasVerifyRequested(S2SIOService serv, String domain) {
 		String requested = (String) serv.getSessionData().get(S2SIOService.HANDSHAKING_DOMAIN_KEY);
 
-		return (requested != null) && requested.contains(domain);
+		return (requested != null) && requested.equals(domain);
 	}
 
 	protected void initDialback(S2SIOService serv, String remote_id) {
