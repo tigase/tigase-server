@@ -1,0 +1,38 @@
+name: Maven build & deploy
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Java and private Maven repositories
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+          mvn-server-credentials: |
+            tigase:INTERNALREPO_USERNAME:INTERNALREPO_PASSWORD
+            tigase-snapshot:INTERNALREPO_USERNAME:INTERNALREPO_PASSWORD
+
+      - name: Build & test
+        run: |
+          mvn -B --no-transfer-progress -U -Pdist clean test
+
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        run: |
+          mvn -B --no-transfer-progress -U -Pdist deploy
+        env:
+          INTERNALREPO_USERNAME: ${{ secrets.TIGASE_INTERNALREPO_USERNAME }}
+          INTERNALREPO_PASSWORD: ${{ secrets.TIGASE_INTERNALREPO_PASSWORD }}
+          DOCKER_HUB_USERNAME: ${{ secrets.TIGASE_DOCKER_HUB_USERNAME }}
+          DOCKER_HUB_PASSWORD: ${{ secrets.TIGASE_DOCKER_HUB_PASSWORD }}
