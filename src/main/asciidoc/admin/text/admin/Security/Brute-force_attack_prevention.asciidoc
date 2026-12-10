@@ -49,3 +49,14 @@ In modes `Jid` and `IpJid`, when invalid login counter reach threshold `brute-fo
 status will be set o `disabled`.
 To enable it again you should use https://xmpp.org/extensions/xep-0133.html#reenable-users[Re-Enable User] Ad-hoc
 Command.
+
+=== Disabling Brute Force protection
+
+In order to disable Brute-Force detection you should deactivate ``BruteForceLockerBean``:
+
+[source]
+----
+'sess-man' () {
+   'brute-force-locker' (active: false) {}
+}
+----

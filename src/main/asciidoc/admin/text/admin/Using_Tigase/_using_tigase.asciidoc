@@ -16,6 +16,8 @@ include::Presence_Forwarding.asciidoc[leveloffset=+2]
 
 include::Watchdog.asciidoc[leveloffset=+2]
 
+include::PubSub_Server_Information.asciidoc[leveloffset=+2]
+
 include::Tips_and_Tricks/Tips_and_Tricks.asciidoc[leveloffset=+2]
 
 include::Licensing.asciidoc[leveloffset=+2]

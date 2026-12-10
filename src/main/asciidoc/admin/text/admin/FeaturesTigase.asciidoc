@@ -39,11 +39,9 @@
 | ✓ | DB per domain | Ability to have multiple databases for specific domains.
 | ✓ | PostgreSQL | Full support for PostgreSQL database with database schemas excluding dedicated DB schema for PubSub component
 | ✓ | MySQL | Full support for MySQL database with database schemas, dedicated DB schema for PubSub component
-| ✓ | SQL Server | Full support for MS SQL Server database with database schemas excluding dedicated DB schema for PubSub component, only in Tigase server version 3.x
-| ✓ | Derby DB | Full support for built-in Derby database with database schemas excluding dedicated DB schema for PubSub component
+| ✓ | SQL Server | (DEPRECATED!) Full support for MS SQL Server database with database schemas excluding dedicated DB schema for PubSub component, only in Tigase server version 3.x
+| ✓ | Derby DB | (DEPRECATED!) Full support for built-in Derby database with database schemas excluding dedicated DB schema for PubSub component
 | ✓ | JDBC | Support for all JDBC enabled databases, although the database schemas are available for some databases
-| ✓ | Drupal Auth | Drupal authentication - the Tigase server can share user authentication database with Drupal CMS and authenticate users agains Drupal user database
-| ✓ | Drupal Auth | Close integration with Drupal CMS, the Tigase can send notifications to subscribed users about new posts, comments and can also publish short news information via XMPP
 | ✓ | LDAP-Auth | LDAP Authentication Connector Supported
 |===
 

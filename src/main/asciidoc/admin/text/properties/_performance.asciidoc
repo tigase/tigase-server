@@ -14,4 +14,8 @@ include::net-buff-high-throughput.asciidoc[leveloffset=+1]
 
 include::net-buff-standard.asciidoc[leveloffset=+1]
 
+include::net-buff.asciidoc[leveloffset=+1]
+
+include::socket-buffer-size.asciidoc[leveloffset=+1]
+
 include::nonpriority-queue.asciidoc[leveloffset=+1]

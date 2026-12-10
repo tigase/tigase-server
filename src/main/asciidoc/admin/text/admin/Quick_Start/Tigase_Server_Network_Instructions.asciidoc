@@ -100,6 +100,7 @@ Once your server is setup, you may need to open at least two ports. By default X
 * `5222` - incoming client to server XMPP connections
 * `5223` - incoming client to server XMPP connections over TLS/SSL, including DirectTLS
 * `5269` - default s2s port, i.e.: federation support
+* `5270` - default external-component connection port
 * `5277` - inter-cluster communication
 * `5280` - default BOSH connections
 * `5290` - default WebSocket connections

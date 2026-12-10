@@ -1,8 +1,8 @@
 [[tigase830]]
-= Tigase XMPP Server 8.3.0 release notes
+= Tigase XMPP Server 8.5.0 release notes
 :author: Wojciech Kapcia
 
-Tigase XMPP Server 8.3.0 Change notes
+Tigase XMPP Server 8.5.0 Change notes
 
 == Major Changes
 

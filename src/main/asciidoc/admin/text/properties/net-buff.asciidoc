@@ -1,0 +1,13 @@
+[[netBuffer]]
+= net-buffer
+:version: v2.0, June 2017: Reformatted for Kernel/DSL
+
+**Default value:** ``2k``
+
+**Example:** ``'net-buffer' = 16 * 1024``
+
+**Possible values:** internal network buffer size as integer.
+
+**Description:** Sets default size of a internal network buffer used by ``ConnectionManager`` within the context in which it is set.
+
+**Available since:** 8.0.0

@@ -7,6 +7,4 @@ Information about importing user data from other databases.
 
 include::MySQL.asciidoc[leveloffset=+1]
 
-include::Drupal.asciidoc[leveloffset=+1]
-
 include::PostgreSQL.asciidoc[leveloffset=+1]

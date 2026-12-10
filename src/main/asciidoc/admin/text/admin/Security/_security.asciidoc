@@ -11,6 +11,8 @@ include::Account_Registration_Limits.asciidoc[leveloffset=+1]
 
 include::Brute-force_attack_prevention.asciidoc[leveloffset=+1]
 
+include::RealTimeBlockList.asciidoc[leveloffset=+1]
+
 include::Server_Certificates/Server_Certificates.asciidoc[leveloffset=+1]
 
 include::Auth_Connectors/Auth_Connectors.asciidoc[leveloffset=+1]
@@ -18,8 +20,6 @@ include::Auth_Connectors/Auth_Connectors.asciidoc[leveloffset=+1]
 include::Auth_Connectors/Tigase_Auth_Connector.asciidoc[leveloffset=+2]
 
 include::Auth_Connectors/Custom_Auth_Connector.asciidoc[leveloffset=+2]
-
-include::Auth_Connectors/Drupal_Auth.asciidoc[leveloffset=+2]
 
 include::Auth_Connectors/LDAP_Auth.asciidoc[leveloffset=+2]
 

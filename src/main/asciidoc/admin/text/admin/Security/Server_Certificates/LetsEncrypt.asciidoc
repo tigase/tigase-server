@@ -20,33 +20,25 @@ In that directory, you will find four files:
 - `chain.pem` - contains the additional intermediate certificate or certificates
 - `fullchain.pem` - all certificates, including server certificate (aka leaf certificate or end-entity certificate). The server certificate is the first one in this file, followed by any intermediates.
 
-For Tigase XMPP Server, we are only concerned with `privkey.pem` and `fullchain.pem` (or `chain.pem` - please consider actual issuers and certification chain!).
+For Tigase XMPP Server, we are only concerned with `privkey.pem` and `fullchain.pem` (or `chain.pem` - please consider actual issuers and certification chain in this case!).
 
 At this point we will need to obtain the root and intermediate certificates, this can be done by downloading these certificates from the link:https://letsencrypt.org/certificates/[LetsEncrypt *Chain of Trust* website].
 
 NOTE: Please pay utmost attention to the actual certificate issuers and make sure that the certification chain is maintained!
 
-On the time of the writing, LetsEncrypt was providing domain certificates issued by `R3` CertificateAuthorigy (CA). In order to provide complete chain to the root CA you should get
-Let’s Encrypt R3 (`RSA 2048, O = Let's Encrypt, CN = R3`) certificate. Depending on desired certification chain you have two options:
-1) (default and recommended) using own LetsEncrypt CA:
-    a) `R3` certificate signed by ISRG Root X1: https://letsencrypt.org/certs/lets-encrypt-r3.pem
-    b) `ISRG Root X1` root certificate: https://letsencrypt.org/certs/isrgrootx1.pem
-2) (legacy, option more compatible with old systems): cross-signed certificate by IdenTrust:
-    a) `R3` certificate cross-signed by IdenTrust: https://letsencrypt.org/certs/lets-encrypt-r3-cross-signed.pem
-    b) `TrustID X3 Root` from IdenTrust: https://letsencrypt.org/certs/trustid-x3-root.pem.txt
+On the time of the writing, LetsEncrypt root CA is ``ISRG Root X1``. In order to provide complete chain to the root CA ``ISRG Root X1`` root certificate: https://letsencrypt.org/certs/isrgrootx1.pem and combine it with private key and full certificate chain from certbot.
 
 Considering first (recommended) option, you may obtain them using wget:
 [source,bash]
 -----
 wget https://letsencrypt.org/certs/isrgrootx1.pem
-wget https://letsencrypt.org/certs/lets-encrypt-r3.pem
 -----
 
 These are the root certificate, and the intermediate certificate signed by root certificate.
 
 NOTE: IdenTrust cross-signed certificate will not function properly in the future!
 
-Take the contents of your `privkey.pem`, certificate, and combine them with the contents of `isrgrootx1.pem` and `lets-encrypt-r3.pem` into a single pem certificate.
+Take the contents of your `privkey.pem`, certificate, and combine them with the contents of `isrgrootx1.pem` into a single pem certificate.
 
 Depending on your configuration you either need to name the file after your domain such as `mydomain.com.pem` and place it under `certs/` subdirectory of Tigase XMPP Server installation or update it using admin ad-hoc (see <<certificateStorage>>)
 
@@ -54,10 +46,8 @@ If you moved all certs to a single directory, you may combine them using the fol
 
 [source,bash]
 -----
-cat ./cert.pem ./privkey.pem ./lets-encrypt-r3.pem ./isrgrootx1.pem > mydomain.com.pem
+cat ./cert.pem ./privkey.pem ./isrgrootx1.pem > mydomain.com.pem
 -----
-
-NOTE: If you are using `isrgrootx1` root make sure you use `cert.pem` file instead of `fullchain.pem`, which uses different intermediate certificate ( https://letsencrypt.org/certs/lets-encrypt-x3-cross-signed.pem.txt[Let’s Encrypt Authority X3 (IdenTrust cross-signed)] ) and you will have to use https://letsencrypt.org/certs/trustid-x3-root.pem.txt[DST Root CA X3] certificate!
 
 Your certificate should look something like this:
 
@@ -118,7 +108,9 @@ And afterward you should execute `certbot` with `--dns-route53` parameter
 
 For greater automation it's possible to automate updating certificate obtained with `certbot` in Tigase XMPP Server. You should use following deploy hook - either add it to `/etc/letsencrypt/renewal-hooks/deploy/` or use it directly in `certboot` commandline with `--deploy-hook` parameter (in the latter case, it will be added to particular domain configuration so it's not necessary to specify UPDATE_DOMAINS).
 
-NOTE: Please adjust account credentials used for deployment (`USER`, `PASS`, `DOMAIN`) as well as paths to Let's Encrypt certificates (_ISRG Root X1_ named `isrgrootx1.pem` and _Let’s Encrypt Authority X3_ named `letsencryptauthorityx3.pem`)
+NOTE: Please adjust account credentials used for deployment (``USER`` (only localpart, not JID!), ``PASS``, ``DOMAIN``) as well as paths to Let’s Encrypt certificates (``LE_CERTS_PATH``, i.e. path pointing to the directory with ``isrgrootx1.pem`` file)
+
+NOTE: It's recommended to create dedicated user responsible for updating the certificate configured as domain administrator  to limit the scope of the access the user has on the server.
 
 [source,bash]
 ----
@@ -133,6 +125,7 @@ PASS="admin_password"
 DOMAIN="my_domain.tld"
 HOST=${DOMAIN}
 #UPDATE_DOMAINS=(${DOMAIN})
+PROTOCOL=https
 # PORT=":8080"
 # APIKEY="?api-key=mySecretKey"
 LE_CERTS_PATH="/path/to/letsencrypt/CA/certificates/"
@@ -162,7 +155,7 @@ for domain in ${RENEWED_DOMAINS[@]}; do
         fi
     fi
 
-    CERT=`cat "$RENEWED_LINEAGE/cert.pem" "$RENEWED_LINEAGE/privkey.pem" ${LE_CERTS_PATH}/isrgrootx1.pem ${LE_CERTS_PATH}/letsencryptauthorityx3.pem`
+    CERT=`cat "$RENEWED_LINEAGE/fullchain.pem" "$RENEWED_LINEAGE/privkey.pem" "${LE_CERTS_PATH}/isrgrootx1.pem"`
 
 	REQUEST="
 	<command>
@@ -181,13 +174,13 @@ for domain in ${RENEWED_DOMAINS[@]}; do
 		  <value>${CERT_DOMAIN}</value>
 		</item>
 		<item>
-		  <var>Save to disk</var>
+		  <var>Save permanently (to disk or repository)</var>
 		  <value>true</value>
 		</item>
 	  </fields>
 	</command>"
 
-	response=`curl -s -L -H "Content-Type: text/xml" -X POST  http://${USER}%40${DOMAIN}:${PASS}@${HOST}${PORT}/rest/adhoc/vhost-man@${DOMAIN}${APIKEY} -d "${REQUEST}"`
+	response=`curl -s -L -H "Content-Type: text/xml" -X POST  ${PROTOCOL}://${USER}%40${DOMAIN}:${PASS}${HOST}${PORT}/rest/adhoc/vhost-man@${DOMAIN}${APIKEY} -d "${REQUEST}"`
 
     if [[ ! ${response} = *"loaded successfully"* ]] ; then
         echo -e "Server returned error while updating   ${domain}   certificate:\n ${response}"

@@ -35,6 +35,9 @@ NOTE: URI name may be used as shorthand to define DB location URI in other conta
 NOTE: default () URI setting replaces the `user-db-uri` as well as the `auth-repo-uri` property.
 
 == MSSQL
+
+WARNING: Derby, MSSQL and MongoDB are deprecated since 8.5.0. Will be removed in 9.0.0.
+
 MSSql support works out of the box, however Tigase provides an open source driver for the database. We recommend using Microsoft's own driver for better functionality.
 [source,dsl]
 -----
@@ -50,7 +53,11 @@ We do not recommend modification of schema and onward unless you are explicit in
 
 
 == MongoDb
+
+WARNING: Derby, MSSQL and MongoDB are deprecated since 8.5.0. Will be removed in 9.0.0.
+
 For using mongoDB as the repository, the setting will look slightly different:
+
 [source,dsl]
 -----
 dataSource () {

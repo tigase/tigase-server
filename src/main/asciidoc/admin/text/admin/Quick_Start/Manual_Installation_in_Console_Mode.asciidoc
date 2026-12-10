@@ -140,7 +140,11 @@ admins = [ 'admin@jabber.your-great.net', 'user2jabber.your-great.net' ]
 ==== Step 4: Set databases
 
 You will also need to configure connection to the database. First you have to decide what database you want to use: `Derby`, `MySQL`, `PostgreSQL`, `MSSQL`, or `MondoDB`.
+
+WARNING: Derby, MSSQL and MongoDB are deprecated since 8.5.0. Will be removed in 9.0.0.
+
 Each database will have slightly different configurations. If we are using derby, in a directory called `tigasedb`, your configuration would look like this:
+
 [source,dsl]
 -----
 dataSource () {

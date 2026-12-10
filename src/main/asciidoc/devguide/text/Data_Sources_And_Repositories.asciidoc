@@ -1,3 +1,4 @@
+[[dataSourceAndRepositories]]
 = Data Source and Repositories
 :author: Tigase Team
 :version: v2.0 August 2017. Reformatted for v8.0.0.

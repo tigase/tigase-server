@@ -3,6 +3,8 @@
 :author: not known
 :version: v2.0 August 2017. Reformatted for v8.0.0.
 
+WARNING: Derby, MSSQL and MongoDB are deprecated since 8.5.0. Will be removed in 9.0.0.
+
 Tigase now supports MongoDB for auth, settings, and storage repositories. If you wish to use MongoDB for Tigase, please use this guide to help you.
 
 == Dependencies

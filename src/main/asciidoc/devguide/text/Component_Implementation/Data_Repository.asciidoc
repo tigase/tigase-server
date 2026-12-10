@@ -21,7 +21,7 @@ private AuthRepository authRepository;
 private UserRepository userRepository;
 ----
 
-== Accessing other repositories
+== Accessing other repositories  with ``DataRepository``
 In order to have more freedom while accessing repositories it's possible to create and use custom repository implementation which implements *DataSourceAware* interface.
 
 For our example let's assume it will be class implementing *TestRepositoryIfc* and our implementation will be using JDBC.
@@ -346,6 +346,9 @@ select TigSetComponentVersion('test_component', '0.0.5');
 -- QUERY END:
 ----
 * MsSQL Server
+
+WARNING: Deprecated since 8.5.0. Will be removed in 9.0.0.
+
 [source,sql]
 ----
 -- QUERY START:
@@ -361,6 +364,9 @@ call TigSetComponentVersion('test_component', '0.0.5');
 -- QUERY END:
 ----
 * Derby
+
+WARNING: Deprecated since 8.5.0. Will be removed in 9.0.0.
+
 [source,sql]
 ----
 -- QUERY START:

@@ -3,6 +3,8 @@
 :author: Wojciech Kapcia <wojciech.kapcia@tigase.org>
 :version: v2.0, June 2014: Reformatted for v8.0.0.
 
+WARNING: Derby, MSSQL and MongoDB are deprecated since 8.5.0. Will be removed in 9.0.0.
+
 This guide describes how to prepare Derby database for connecting the Tigase server.
 
 == Basic Setup
