@@ -1,0 +1,23 @@
+= Tigase XMPP Server 8.3.0 Release Notes
+:author: Wojciech Kapcia
+
+Welcome to Tigase XMPP Server 8.3.0! This is a feature release a number of fixes and updates. Here is the list of most important features and changes and below the list of all release notes from all included components
+
+== Highlights
+
+This version requires JDK17 to run
+
+== Other significant changes
+
+== Per-component changes
+
+include::../../../target/documentation/tigase-server/documentation/admin/text/tigase-server-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-mix/documentation/text/tigase-mix-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-pubsub/documentation/text/tigase-pubsub-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-muc/documentation/text/tigase-muc-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-http-api/documentation/text/tigase-http-api-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-push/documentation/text/tigase-push-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-message-archiving/documentation/text/tigase-message-archiving-current.asciidoc[leveloffset=+2]
+include::../../../target/documentation/tigase-acs/documentation/text/tigase-ACS-current.asciidoc[leveloffset=+2]
+
+

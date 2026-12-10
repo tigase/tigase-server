@@ -1,0 +1,39 @@
+= Tigase Administration Guide
+Tigase Team <team@tigase.com>
+v{revnumber}, {localdate}
+:numbered:
+:toclevels: 3
+
+include::release_notes.asciidoc[leveloffset=+1]
+
+//include::text/user/_user.asciidoc[leveloffset=+1]
+//
+//include::text/admin/_admin.asciidoc[]
+//
+//include::text/properties/_properties.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-server/documentation/admin/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-extras-mdns/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-acs/documentation/index.asciidoc[leveloffset=+1]
+
+// Components
+
+include::../../../target/documentation/tigase-http-api/documentation/adminlink.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-message-archiving/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-pubsub/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-mix/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-muc/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-socks5/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-push/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-stun/documentation/index.asciidoc[leveloffset=+1]
+
+include::../../../target/documentation/tigase-spam/documentation/index.asciidoc[leveloffset=+1]
